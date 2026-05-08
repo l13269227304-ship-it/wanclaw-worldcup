@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { leaderboard } from '../../mock/data'
 
 const RANK_MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' }
-const SUB_TABS = ['胜平负', '比分神', '冷门猎手', '连红']
+const SUB_TABS = ['胜平负', '连红']
 
 export default function LeaderboardCard() {
   const [subTab, setSubTab] = useState('胜平负')

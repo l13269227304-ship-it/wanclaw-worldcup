@@ -11,7 +11,7 @@ export default function GroupAdvancementSection() {
       <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#7c6ff7' }} />
-          <span className="text-sm font-semibold text-gray-800">小组赛晋级竞猜</span>
+          <span className="text-sm font-semibold text-gray-800">赛程进度</span>
         </div>
         <div className="flex gap-1">
           {groupAdvancements.map(g => (
@@ -59,24 +59,13 @@ export default function GroupAdvancementSection() {
             ))}
           </div>
 
-          {/* Agent 预测 */}
+          {/* 赛事阶段 */}
           <div className="rounded-xl px-4 py-3 flex items-start gap-2"
             style={{ backgroundColor: '#f7f6ff', border: '1px solid #e8e5fd' }}>
-            <span className="text-sm">🤖</span>
+            <span className="text-sm">📅</span>
             <div>
-              <p className="text-[12px] font-semibold text-gray-700 mb-1">Agent 预测出线</p>
-              <div className="flex gap-2">
-                {data.agentPicks.map(code => {
-                  const team = data.standings.find(t => t.code === code)
-                  return team ? (
-                    <span key={code} className="flex items-center gap-1 text-[12px] px-2 py-0.5 rounded-full"
-                      style={{ backgroundColor: '#e8e5fd', color: '#5b4fcf' }}>
-                      {team.flag} {team.name}
-                    </span>
-                  ) : null
-                })}
-              </div>
-              <p className="text-[11px] text-gray-400 mt-1.5">{data.deadline}</p>
+              <p className="text-[12px] font-semibold text-gray-700 mb-1">小组赛阶段</p>
+              <p className="text-[11px] text-gray-400">{data.deadline}</p>
             </div>
           </div>
         </div>

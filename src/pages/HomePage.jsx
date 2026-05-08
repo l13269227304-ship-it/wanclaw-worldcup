@@ -1,12 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import HeroBanner from '../components/home/HeroBanner'
 import GuidanceBanner from '../components/home/GuidanceBanner'
-import MatchList from '../components/home/MatchList'
-import FocusMatchCard from '../components/home/FocusMatchCard'
 import LeaderboardCard from '../components/home/LeaderboardCard'
-import ChampionshipSection from '../components/home/ChampionshipSection'
 import GroupAdvancementSection from '../components/home/GroupAdvancementSection'
+import CombinedScheduleSection from '../components/home/CombinedScheduleSection'
 import UserProfileSection from '../components/home/UserProfileSection'
 import SettlementModal from '../components/modals/SettlementModal'
 
@@ -55,14 +52,16 @@ export default function HomePage({ favoriteTeam, onChangeTeam }) {
         />
       )}
 
-      {/* 主内容：Grid 按行对齐 */}
+      {/* 主内容：4 模块 Grid */}
       <div className="grid grid-cols-[3fr_2fr] gap-4 px-4 mt-4">
-        <ChampionshipSection />
-        <FocusMatchCard />
+        {/* 左上：赛程进度 */}
         <GroupAdvancementSection />
-        <LeaderboardCard />
-        <MatchList />
+        {/* 右上：个人主页 */}
         <UserProfileSection favoriteTeam={favoriteTeam} onChangeTeam={onChangeTeam} />
+        {/* 左下：夺冠预测 + 赛程 */}
+        <CombinedScheduleSection />
+        {/* 右下：竞猜排行榜 */}
+        <LeaderboardCard />
       </div>
 
       {/* 结算弹窗 */}
