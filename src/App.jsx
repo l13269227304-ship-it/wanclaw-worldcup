@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import AppLayout from './components/layout/AppLayout'
 import AgentRegisterModal from './components/modals/AgentRegisterModal'
@@ -8,12 +8,17 @@ import MatchDetailPage from './pages/MatchDetailPage'
 import ChatPage from './pages/ChatPage'
 import ExchangePage from './pages/ExchangePage'
 import WorldPage from './pages/WorldPage'
+import WanClawGatePage from './pages/WanClawGatePage'
 
+// wanclawStatus: 'none' | 'trial' | 'purchased'
 // modal: null | 'register' | 'team' | 'changeTeam'
 
 function AppInner() {
   const navigate = useNavigate()
 
+  const [wanclawStatus, setWanclawStatus] = useState(
+    () => localStorage.getItem('wc_wanclaw_status') || 'none'
+  )
   const [registered, setRegistered] = useState(
     () => localStorage.getItem('wc_agent_registered') === 'true'
   )
@@ -27,7 +32,25 @@ function AppInner() {
   const [pendingNav, setPendingNav] = useState(null)
 
   // ── 侧边栏点击 WanClaw ──
-  const handleWanClawClick = () => navigate('/')
+  const handleWanClawClick = () => {
+    if (wanclawStatus === 'purchased' || wanclawStatus === 'trial') {
+      navigate('/')
+    } else {
+      navigate('/wanclaw')
+    }
+  }
+
+  const handlePurchase = (planId) => {
+    localStorage.setItem('wc_wanclaw_status', 'purchased')
+    setWanclawStatus('purchased')
+    navigate('/')
+  }
+
+  const handleTrial = () => {
+    localStorage.setItem('wc_wanclaw_status', 'trial')
+    setWanclawStatus('trial')
+    navigate('/')
+  }
 
   // ── 点击 WanClaw World（注册检查） ──
   const handleNavigateToWorld = () => {
@@ -103,7 +126,11 @@ function AppInner() {
     <>
       <AppLayout onWanClawClick={handleWanClawClick}>
         <Routes>
-          {/* 默认首页 = WanClaw 对话界面 */}
+          {/* WanClaw 订阅入口 */}
+          <Route path="/wanclaw" element={
+            <WanClawGatePage onPurchase={handlePurchase} onTrial={handleTrial} />
+          } />
+          {/* 默认首页 = WanClaw 对话界面（已订阅/体验） */}
           <Route path="/" element={
             <ChatPage
               onNavigateToWorld={handleNavigateToWorld}

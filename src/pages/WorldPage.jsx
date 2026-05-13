@@ -137,6 +137,42 @@ export default function WorldPage({ onNavigateToWorldCup, onDemoFirstInquiry, on
       {/* 演示控制台 */}
       <div className="px-4 mt-8 space-y-3">
         <p className="text-center text-[11px] text-gray-300 font-medium">演示控制台</p>
+
+        {/* WanClaw 入口状态切换 */}
+        <div className="bg-white rounded-xl px-4 py-3 border border-gray-100">
+          <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-2">WanClaw 入口状态</p>
+          <div className="flex gap-2 flex-wrap">
+            {[
+              { label: '① 已购买', value: 'purchased', color: '#16a34a' },
+              { label: '② 未订阅（触发购买流）', value: 'none', color: '#dc2626' },
+              { label: '③ 免费体验中', value: 'trial', color: '#7c6ff7' },
+            ].map(({ label, value, color }) => {
+              const current = localStorage.getItem('wc_wanclaw_status') || 'none'
+              const active = current === value
+              return (
+                <button
+                  key={value}
+                  onClick={() => {
+                    if (value === 'none') localStorage.removeItem('wc_wanclaw_status')
+                    else localStorage.setItem('wc_wanclaw_status', value)
+                    location.reload()
+                  }}
+                  className="text-[11px] px-3 py-1.5 rounded-lg border transition-colors"
+                  style={{
+                    borderColor: active ? color : '#e5e7eb',
+                    color: active ? color : '#9ca3af',
+                    background: active ? `${color}10` : '#fff',
+                    fontWeight: active ? 600 : 400,
+                  }}
+                >
+                  {label}
+                </button>
+              )
+            })}
+          </div>
+          <p className="text-[10px] text-gray-300 mt-2">切换后点击侧边栏「WanClaw」查看对应入口效果</p>
+        </div>
+
         <div className="flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -144,6 +180,7 @@ export default function WorldPage({ onNavigateToWorldCup, onDemoFirstInquiry, on
                 localStorage.removeItem('wc_agent_registered')
                 localStorage.removeItem('wc_favorite_team')
                 localStorage.removeItem('wc_guidance_pending')
+                localStorage.removeItem('wc_wanclaw_status')
                 location.reload()
               }
             }}
